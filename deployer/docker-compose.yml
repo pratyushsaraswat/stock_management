@@ -1,0 +1,32 @@
+name: stocky-app
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: stocky
+      POSTGRES_PASSWORD: stocky
+      POSTGRES_DB: assignment
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocky -d assignment"]
+      interval: 3s
+      retries: 10
+
+  app:
+    build: ..
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://stocky:stocky@postgres:5432/assignment?sslmode=disable
+      PRICE_REFRESH_INTERVAL: 1h
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
