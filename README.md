@@ -39,6 +39,7 @@ The app runs on http://localhost:8080. Tables are created when the app starts. T
 - `pkg/services/price` - fetches stock prices every hour
 - `pkg/services/ledger` - ledger entries and fees
 - `pkg/services/stock` - common stock queries
+- `postman` - Postman collection
 
 ## APIs
 
@@ -214,3 +215,26 @@ Quantity is stored as `NUMERIC(18, 6)` and INR amount as `NUMERIC(18, 4)`.
 - Prices are random.
 - There is no authentication.
 - Backdated rewards use the current price.
+
+## Live demo
+
+The app is hosted on Render: https://stocky-i3g4.onrender.com/health
+
+It is on the free plan, so the first request can take up to a minute.
+
+## Configuration
+
+The app works with the default values, so a `.env` file is not needed. These environment variables can be changed:
+
+- `PORT` - default is `8080`
+- `DATABASE_URL` - default is the local docker database
+- `LOG_LEVEL` - default is `info`
+- `PRICE_REFRESH_INTERVAL` - default is `1h`
+
+## Postman
+
+Import `postman/stocky.postman_collection.json` into Postman. It uses the live URL. To test locally, change `baseUrl` to `http://localhost:8080`.
+
+Use a new `eventId` for every new reward. To reverse a reward, set `rewardId` to the `id` returned when it was created.
+
+Merger and delist cannot be undone, so please try them locally.

@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Stocky",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://stocky-i3g4.onrender.com" },
+    { "key": "userId", "value": "user1" },
+    { "key": "rewardId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Rewards",
+      "item": [
+        {
+          "name": "Create Reward",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"reward-001\",\n  \"userId\": \"user1\",\n  \"symbol\": \"TCS\",\n  \"quantity\": 2.5\n}"
+            },
+            "url": "{{baseUrl}}/reward"
+          }
+        },
+        {
+          "name": "Create Past Reward",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"reward-002\",\n  \"userId\": \"user1\",\n  \"symbol\": \"RELIANCE\",\n  \"quantity\": 1.25,\n  \"rewardedAt\": \"2026-12-20T10:00:00+05:30\"\n}"
+            },
+            "url": "{{baseUrl}}/reward"
+          }
+        },
+        {
+          "name": "Today Stocks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/today-stocks/{{userId}}"
+          }
+        },
+        {
+          "name": "Reverse Reward",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reward/{{rewardId}}/reverse"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "item": [
+        {
+          "name": "Portfolio",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/portfolio/{{userId}}"
+          }
+        },
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/stats/{{userId}}"
+          }
+        },
+        {
+          "name": "Historical INR",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/historical-inr/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Corporate Actions",
+      "item": [
+        {
+          "name": "Split",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"split-001\",\n  \"type\": \"SPLIT\",\n  \"symbol\": \"INFY\",\n  \"ratio\": 2\n}"
+            },
+            "url": "{{baseUrl}}/corporate-action"
+          }
+        },
+        {
+          "name": "Merger",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"merger-001\",\n  \"type\": \"MERGER\",\n  \"symbol\": \"ICICIBANK\",\n  \"newSymbol\": \"HDFCBANK\",\n  \"ratio\": 1.5\n}"
+            },
+            "url": "{{baseUrl}}/corporate-action"
+          }
+        },
+        {
+          "name": "Delist",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"delist-001\",\n  \"type\": \"DELIST\",\n  \"symbol\": \"INFY\"\n}"
+            },
+            "url": "{{baseUrl}}/corporate-action"
+          }
+        }
+      ]
+    }
+  ]
+}
