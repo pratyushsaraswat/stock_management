@@ -1,6 +1,9 @@
 COMPOSE = docker compose -f deployer/docker-compose.yml
 
-.PHONY: run build test db up down
+.PHONY: start run build test db up down
+
+start:
+	$(COMPOSE) up --build
 
 run:
 	go run .
