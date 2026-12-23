@@ -109,9 +109,10 @@ func (s *Service) Today(ctx context.Context, userID string) ([]Reward, error) {
 
 func (s *Service) findExisting(ctx context.Context, request CreateRequest) (Reward, error) {
 	event, err := findByKey(ctx, s.db, request.EventID)
-	logrus.Infof("findExisting: event: %+v, err: %v", event, err)
 	if err != nil {
-		logrus.WithError(err).WithField("eventId", request.EventID).Error("failed to find existing reward by eventId")
+		if !errors.Is(err, sql.ErrNoRows) {
+			logrus.WithError(err).WithField("eventId", request.EventID).Error("failed to find existing reward by eventId")
+		}
 		return Reward{}, err
 	}
 	if !request.matches(event) {
